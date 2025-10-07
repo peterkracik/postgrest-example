@@ -1,0 +1,16 @@
+{
+  "name": "postgrest-jwt-generator",
+  "version": "1.0.0",
+  "description": "Simple JWT token generator for PostgREST authentication testing",
+  "main": "generate-token.js",
+  "scripts": {
+    "generate:admin": "node generate-token.js admin",
+    "generate:customer": "node generate-token.js customer"
+  },
+  "keywords": ["jwt", "postgrest", "auth"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2"
+  }
+}

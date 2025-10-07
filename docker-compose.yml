@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgrest-example-db
+    environment:
+      POSTGRES_DB: fulfillment
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mysecretpassword}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  postgrest:
+    image: postgrest/postgrest:v12.2.3
+    container_name: postgrest-example-api
+    ports:
+      - "${POSTGREST_PORT:-3000}:3000"
+    environment:
+      # Database connection
+      PGRST_DB_URI: postgres://authenticator:${AUTHENTICATOR_PASSWORD:-authenticatorpass}@postgres:5432/fulfillment
+
+      # Default role for anonymous requests
+      PGRST_DB_ANON_ROLE: web_anon
+
+      # JWT configuration
+      # IMPORTANT: In production, use a strong secret and store it securely!
+      PGRST_JWT_SECRET: ${JWT_SECRET:-your-256-bit-secret-key-min-32-chars-replace-in-production}
+
+      # OpenAPI documentation server proxy
+      PGRST_OPENAPI_SERVER_PROXY_URI: http://localhost:${POSTGREST_PORT:-3000}
+
+      # Schema to expose (default: public)
+      PGRST_DB_SCHEMAS: public
+
+      # Enable OpenAPI documentation
+      PGRST_OPENAPI_MODE: follow-privileges
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local

@@ -1,0 +1,24 @@
+{
+  "name": "postgrest-client-examples",
+  "version": "1.0.0",
+  "description": "TypeScript examples for PostgREST client usage",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "ts-node src/index.ts",
+    "admin": "ts-node src/admin-dashboard.ts",
+    "customer": "ts-node src/customer-portal.ts",
+    "analytics": "ts-node src/analytics.ts"
+  },
+  "keywords": ["postgrest", "typescript", "client"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@supabase/postgrest-js": "^1.9.2",
+    "dotenv": "^16.3.1"
+  }
+}
